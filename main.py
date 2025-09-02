@@ -71,6 +71,8 @@ def main():
     print("\n[***] Scan complete!")
     print(f"[*] Open ports on {target}: {open_ports}")
 
+    if output_file:
+        save_results(output_file)
 
 
 
