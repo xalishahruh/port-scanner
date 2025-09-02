@@ -2,6 +2,8 @@ import socket
 import threading
 import queue
 import sys
+import json
+import random
 
 from datetime import datetime
 
@@ -30,6 +32,11 @@ def worker(target):
         scan_port(target, port)
         port_queue.task_done()
 
+def save_results(filename):
+    with open(filename, "w") as f:
+        json.dump(open_ports, f, indent=4)
+    print(f"\n[*] Results saved to {filename}")
+
 # Main function
 def main():
     if len(sys.argv) != 4:
@@ -39,9 +46,12 @@ def main():
     target = sys.argv[1]
     start_port = int(sys.argv[2])
     end_port = int(sys.argv[3])
+    num_threads = int(sys.argv[4]) if len(sys.argv) > 4 else 100
+    output_file = sys.argv[5] if len(sys.argv) > 5 else None
 
     print(f"\n[***] Starting scan on {target}")
     print(f"[*] Time started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+    print(f"[*] Using {num_threads} threads\n")
 
     # Fill the queue with ports
     for port in range(start_port, end_port + 1):
@@ -60,6 +70,10 @@ def main():
 
     print("\n[***] Scan complete!")
     print(f"[*] Open ports on {target}: {open_ports}")
+
+
+
+
 
 if __name__ == "__main__":
     main()
